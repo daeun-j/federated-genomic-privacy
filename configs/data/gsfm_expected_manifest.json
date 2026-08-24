@@ -1,0 +1,24 @@
+{
+  "assembly": "GRCh38",
+  "regional_variant_records": 6568,
+  "phase3_panel_samples": 2504,
+  "panel_samples_present_in_vcf": 2503,
+  "missing_panel_samples": ["NA18498"],
+  "windows_per_haplotype": 49,
+  "window_size": 10000,
+  "stride": 5000,
+  "client_samples": {
+    "AFR": 660,
+    "AMR": 347,
+    "EAS": 504,
+    "EUR": 503,
+    "SAS": 489
+  },
+  "client_records": {
+    "AFR": 64680,
+    "AMR": 34006,
+    "EAS": 49392,
+    "EUR": 49294,
+    "SAS": 47922
+  }
+}

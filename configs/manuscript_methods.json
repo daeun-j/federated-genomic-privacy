@@ -1,0 +1,29 @@
+{
+  "attacks": [
+    "gradient_alignment",
+    "global_model_difference",
+    "reconstruction_loss"
+  ],
+  "metrics": {
+    "primary": "absolute_auroc_distance_from_chance",
+    "secondary": "tpr_at_1pct_fpr"
+  },
+  "defenses": [
+    "none",
+    "cdp",
+    "ldp",
+    "ldp_fed",
+    "nbafl",
+    "fedsel",
+    "relax_loss",
+    "soteria",
+    "leakage_filter",
+    "advsmooth"
+  ],
+  "targeted_defense_settings": {
+    "advsmooth": {
+      "kappa": 0.01,
+      "location": "server_after_fedavg"
+    }
+  }
+}

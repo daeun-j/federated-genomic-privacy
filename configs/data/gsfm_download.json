@@ -1,0 +1,13 @@
+{
+  "assembly": "GRCh38",
+  "callset": "IGSR Phase 3 GRCh38 reanalysis: integrated phased biallelic SNV and INDEL release, 2019-03-12",
+  "remote_vcf": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000_genomes_project/release/20190312_biallelic_SNV_and_INDEL/ALL.chr1.shapeit2_integrated_snvindels_v2a_27022019.GRCh38.phased.vcf.gz",
+  "remote_vcf_index": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000_genomes_project/release/20190312_biallelic_SNV_and_INDEL/ALL.chr1.shapeit2_integrated_snvindels_v2a_27022019.GRCh38.phased.vcf.gz.tbi",
+  "reference": "https://ftp.ensembl.org/pub/release-113/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.chromosome.1.fa.gz",
+  "sample_panel": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/integrated_call_samples_v3.20130502.ALL.panel",
+  "region_1_based_inclusive": "1:10000001-10250000",
+  "region_0_based_half_open": [10000000, 10250000],
+  "window_size": 10000,
+  "stride": 5000,
+  "clients": ["AFR", "AMR", "EAS", "EUR", "SAS"]
+}

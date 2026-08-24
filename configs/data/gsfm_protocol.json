@@ -1,0 +1,9 @@
+{
+  "assembly": "GRCh38",
+  "chromosome": "1",
+  "start_0_based": 10000000,
+  "end_0_based_exclusive": 10250000,
+  "window_size": 10000,
+  "stride": 5000,
+  "clients": ["AFR", "AMR", "EAS", "EUR", "SAS"]
+}
