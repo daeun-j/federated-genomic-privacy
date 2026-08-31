@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
+from dataclasses import asdict, dataclass
 from typing import Any
 
 import numpy as np
@@ -323,37 +324,200 @@ class LeakageFilter:
         return [self._one(update) for update in client_updates]
 
 
-class AdvSmooth:
-    """Server-side adaptive Gaussian smoothing used in the experiments.
+@dataclass(frozen=True)
+class AdvSmoothStats:
+    """Diagnostics from one server-side AdvSmooth application."""
 
-    Noise is added after FedAvg with
-    ``sigma = kappa * ||aggregated_update||_2 / sqrt(d)``.
+    kappa: float
+    dimension: int
+    update_norm: float
+    sigma: float
+    noise_norm: float
+    relative_noise_norm: float
+
+    def to_dict(self) -> dict[str, float | int]:
+        return asdict(self)
+
+
+class AdvSmooth:
+    """Adaptive Gaussian smoothing of the aggregated FedAvg update.
+
+    For the aggregated update ``delta_bar`` with total floating-point dimension
+    ``d``, the manuscript rule is
+
+    ``sigma = kappa * ||delta_bar||_2 / sqrt(d)`` and
+    ``delta_tilde = delta_bar + Normal(0, sigma^2 I_d)``.
+
+    The defense must run once after FedAvg and before updating the global model.
+    The manuscript configuration is ``kappa=0.01``.
     """
 
     name = "advsmooth"
 
-    def __init__(
-        self,
-        kappa: float = 0.01,
-    ):
-        if kappa < 0:
-            raise ValueError("kappa must be non-negative")
+    def __init__(self, kappa: float = 0.01):
+        if not math.isfinite(kappa) or kappa < 0:
+            raise ValueError("kappa must be finite and non-negative")
         self.kappa = float(kappa)
+        self.last_stats: AdvSmoothStats | None = None
 
-    def apply(self, aggregated_update: Mapping[str, torch.Tensor]) -> Update:
-        tensors = [value for value in aggregated_update.values() if value.is_floating_point()]
-        if not tensors:
-            return _clone_update(aggregated_update)
-        squared_norm = sum(torch.sum(value.float() ** 2) for value in tensors)
-        dimension = sum(value.numel() for value in tensors)
-        sigma = self.kappa * torch.sqrt(squared_norm) / math.sqrt(dimension)
-        output = {}
-        for name, value in aggregated_update.items():
+    @staticmethod
+    def _validate(update: Mapping[str, torch.Tensor], *, label: str) -> None:
+        if not update:
+            raise ValueError(f"{label} must contain at least one tensor")
+        for name, value in update.items():
+            if not isinstance(value, torch.Tensor):
+                raise TypeError(f"{label}[{name!r}] is not a torch.Tensor")
+
+    @staticmethod
+    def _floating_dimension(update: Mapping[str, torch.Tensor]) -> int:
+        return sum(value.numel() for value in update.values() if value.is_floating_point())
+
+    @staticmethod
+    def _floating_norm(update: Mapping[str, torch.Tensor]) -> float:
+        # Keep full tensors on their current devices and transfer one scalar per
+        # tensor, which avoids a large CPU float64 copy for 100M+ parameter models.
+        total = 0.0
+        for value in update.values():
             if value.is_floating_point():
-                output[name] = value + torch.randn_like(value) * sigma.to(value.device, value.dtype)
-            else:
-                output[name] = value.clone()
+                total = math.hypot(total, float(value.detach().float().norm().item()))
+        return total
+
+    @staticmethod
+    def _noise_like(
+        value: torch.Tensor,
+        sigma: float,
+        generator: torch.Generator | None,
+    ) -> torch.Tensor:
+        sample_dtype = (
+            torch.float32
+            if value.dtype in (torch.float16, torch.bfloat16)
+            else value.dtype
+        )
+        return (
+            torch.randn(
+                value.shape,
+                dtype=sample_dtype,
+                device=value.device,
+                generator=generator,
+            )
+            .mul_(sigma)
+            .to(dtype=value.dtype)
+        )
+
+    @torch.no_grad()
+    def apply_to_update(
+        self,
+        aggregated_update: Mapping[str, torch.Tensor],
+        *,
+        generator: torch.Generator | None = None,
+    ) -> Update:
+        """Return a smoothed aggregated update without mutating the input."""
+
+        self._validate(aggregated_update, label="aggregated_update")
+        dimension = self._floating_dimension(aggregated_update)
+        if dimension == 0:
+            raise ValueError("aggregated_update contains no floating-point tensors")
+
+        update_norm = self._floating_norm(aggregated_update)
+        sigma = self.kappa * update_norm / math.sqrt(dimension)
+        output: Update = {}
+        noises: Update = {}
+        for name, value in aggregated_update.items():
+            if not value.is_floating_point() or sigma == 0.0:
+                output[name] = value.detach().clone()
+                if value.is_floating_point():
+                    noises[name] = torch.zeros_like(value)
+                continue
+            noise = self._noise_like(value, sigma, generator)
+            noises[name] = noise
+            output[name] = value.detach().clone().add_(noise)
+
+        noise_norm = self._floating_norm(noises)
+        self.last_stats = AdvSmoothStats(
+            kappa=self.kappa,
+            dimension=dimension,
+            update_norm=update_norm,
+            sigma=sigma,
+            noise_norm=noise_norm,
+            relative_noise_norm=noise_norm / update_norm if update_norm > 0 else 0.0,
+        )
         return output
+
+    def apply(
+        self,
+        aggregated_update: Mapping[str, torch.Tensor],
+        *,
+        generator: torch.Generator | None = None,
+    ) -> Update:
+        """Backward-compatible alias for :meth:`apply_to_update`."""
+
+        return self.apply_to_update(aggregated_update, generator=generator)
+
+    @torch.no_grad()
+    def apply_after_fedavg(
+        self,
+        previous_global: Mapping[str, torch.Tensor],
+        fedavg_parameters: Mapping[str, torch.Tensor],
+        *,
+        generator: torch.Generator | None = None,
+    ) -> Update:
+        """Smooth ``FedAvg(W_i) - W_t`` and return ``W_(t+1)``.
+
+        This method prevents scaling noise by the norm of the full model rather
+        than by the norm of the aggregated update.
+        """
+
+        self._validate(previous_global, label="previous_global")
+        self._validate(fedavg_parameters, label="fedavg_parameters")
+        if set(previous_global) != set(fedavg_parameters):
+            missing = sorted(set(previous_global) - set(fedavg_parameters))
+            unexpected = sorted(set(fedavg_parameters) - set(previous_global))
+            raise KeyError(
+                "parameter keys differ between previous_global and fedavg_parameters; "
+                f"missing={missing}, unexpected={unexpected}"
+            )
+
+        aggregated_update: Update = {}
+        for name, previous in previous_global.items():
+            averaged = fedavg_parameters[name]
+            if previous.shape != averaged.shape:
+                raise ValueError(
+                    f"shape mismatch for {name!r}: previous={tuple(previous.shape)}, "
+                    f"fedavg={tuple(averaged.shape)}"
+                )
+            if previous.dtype != averaged.dtype:
+                raise ValueError(
+                    f"dtype mismatch for {name!r}: previous={previous.dtype}, "
+                    f"fedavg={averaged.dtype}"
+                )
+            if previous.device != averaged.device:
+                raise ValueError(
+                    f"device mismatch for {name!r}: previous={previous.device}, "
+                    f"fedavg={averaged.device}"
+                )
+            aggregated_update[name] = (
+                averaged.detach() - previous.detach()
+                if previous.is_floating_point()
+                else torch.zeros_like(previous)
+            )
+
+        smoothed_update = self.apply_to_update(
+            aggregated_update,
+            generator=generator,
+        )
+        return {
+            name: (
+                previous.detach().clone().add_(smoothed_update[name])
+                if previous.is_floating_point()
+                else fedavg_parameters[name].detach().clone()
+            )
+            for name, previous in previous_global.items()
+        }
+
+    def get_stats(self) -> dict[str, float | int]:
+        """Return diagnostics from the latest application."""
+
+        return self.last_stats.to_dict() if self.last_stats is not None else {}
 
 
 AVAILABLE_DEFENSES = (
