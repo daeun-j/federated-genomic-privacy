@@ -2,7 +2,7 @@ cff-version: 1.2.0
 type: software
 message: "Please cite the accompanying manuscript and the actual versioned code release when available. This candidate does not assert a new archive DOI."
 title: "Donor-level membership inference in federated genomic foundation models: reproducibility code"
-version: 0.5.0
+version: 1.1.0
 license: MIT
 repository-code: "https://github.com/daeun-j/federated-genomic-privacy"
 url: "https://github.com/daeun-j/federated-genomic-privacy"

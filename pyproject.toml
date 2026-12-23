@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fedgfm-privacy"
-version = "0.5.0"
+version = "1.1.0"
 description = "Donor-level privacy evaluation for genomic foundation models"
 readme = "README.md"
 license = {file = "LICENSE"}
