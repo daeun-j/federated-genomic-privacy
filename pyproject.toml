@@ -19,6 +19,11 @@ scbert = ["einops>=0.8,<0.9", "local-attention==1.9.15"]
 download = ["huggingface-hub>=0.23,<1", "gdown>=5.2"]
 plots = ["matplotlib>=3.7"]
 
+[project.urls]
+Homepage = "https://github.com/daeun-j/federated-genomic-privacy"
+Repository = "https://github.com/daeun-j/federated-genomic-privacy"
+Issues = "https://github.com/daeun-j/federated-genomic-privacy/issues"
+
 [project.scripts]
 fedgfm-privacy = "fedgfm_privacy.public.cli:main"
 

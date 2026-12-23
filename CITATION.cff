@@ -4,6 +4,8 @@ message: "Please cite the accompanying manuscript and the actual versioned code 
 title: "Donor-level membership inference in federated genomic foundation models: reproducibility code"
 version: 0.5.0
 license: MIT
+repository-code: "https://github.com/daeun-j/federated-genomic-privacy"
+url: "https://github.com/daeun-j/federated-genomic-privacy"
 authors:
   - family-names: Jung
     given-names: Daeun
