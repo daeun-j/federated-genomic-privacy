@@ -225,5 +225,10 @@ See [docs/PROTOCOL.md](docs/PROTOCOL.md), [docs/VALIDATION.md](docs/VALIDATION.m
 ## License
 
 Code is MIT licensed ([LICENSE](LICENSE)). Datasets, weights and upstream model code
-keep their own terms ([THIRD_PARTY.md](THIRD_PARTY.md)). To cite, see
-[CITATION.cff](CITATION.cff).
+keep their own terms ([THIRD_PARTY.md](THIRD_PARTY.md)).
+
+## Citation
+
+Archived on Zenodo: v1.1.0 [10.5281/zenodo.25581315](https://doi.org/10.5281/zenodo.25581315);
+all versions [10.5281/zenodo.22711886](https://doi.org/10.5281/zenodo.22711886).
+See [CITATION.cff](CITATION.cff).
