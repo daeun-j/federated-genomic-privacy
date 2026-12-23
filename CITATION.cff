@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the accompanying manuscript and the actual versioned code release when available. This candidate does not assert a new archive DOI."
+title: "Donor-level membership inference in federated genomic foundation models: reproducibility code"
+version: 0.5.0
+license: MIT
+authors:
+  - family-names: Jung
+    given-names: Daeun
+  - family-names: Wang
+    given-names: Ziyao
+  - family-names: Guo
+    given-names: Jiaheng
+  - family-names: Wang
+    given-names: Song
+  - family-names: Chen
+    given-names: Tianlong
+  - family-names: Li
+    given-names: Ang

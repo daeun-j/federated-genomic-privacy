@@ -85,3 +85,4 @@ def test_advsmooth_zero_update_is_unchanged():
     defended = defense.apply(update)
     assert torch.equal(defended["weight"], update["weight"])
     assert defense.get_stats()["sigma"] == 0.0
+

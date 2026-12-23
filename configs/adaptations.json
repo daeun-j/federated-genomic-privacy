@@ -1,0 +1,59 @@
+{
+  "all_new_defenses_are_documented_gfm_adaptations": true,
+  "batch_size": 4,
+  "cohorts": [
+    "target",
+    "shadow"
+  ],
+  "donor_dp_epsilon": 4,
+  "epsilon_sweep": false,
+  "methodological_notes": "docs/PROTOCOL.md",
+  "new_defense_settings": {
+    "fedsel": {
+      "error_feedback": false,
+      "selection": "per_tensor_topk",
+      "selection_ratio": 0.8
+    },
+    "ldp_fed": {
+      "adjacency": "replace_one_site",
+      "clip_norm": 1.0,
+      "delta": 1e-05,
+      "epsilon": 1.0,
+      "selection": "post_noise_per_tensor_topk",
+      "selection_ratio": 0.8
+    },
+    "nbafl": {
+      "adjacency": "replace_one_site",
+      "clip_norm": 1.0,
+      "noise_multiplier": 1.0
+    },
+    "relax_loss": {
+      "alpha": 0.5,
+      "criterion_unit": "native_prediction_microbatch",
+      "upper": 1.0
+    },
+    "soteria": {
+      "calibration": "first_training_query_per_site_at_initial_checkpoint",
+      "pruning_rate": 0.8,
+      "refresh": "fixed_initial_site_mask",
+      "sensitivity": "exact_input_embedding_jacobian"
+    }
+  },
+  "primary_methods": [
+    "none",
+    "leakage_filter",
+    "advsmooth",
+    "donor_cdp",
+    "donor_ldp",
+    "ldp_fed",
+    "nbafl",
+    "fedsel",
+    "relax_loss",
+    "soteria"
+  ],
+  "primary_seed": 42,
+  "primary_training_cap": 30,
+  "primary_training_cells_per_model": 20,
+  "protocol": "fixed_baselines_20261204_v1",
+  "rounds": 50
+}

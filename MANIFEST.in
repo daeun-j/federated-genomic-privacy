@@ -1,0 +1,8 @@
+include README.md LICENSE CITATION.cff THIRD_PARTY.md setup.py
+recursive-include configs *.json
+recursive-include scripts *.py
+recursive-include runtime *.py
+recursive-include docs *.md
+recursive-include requirements *.txt
+global-exclude *.pyc
+prune **/__pycache__

@@ -1,0 +1,19 @@
+{
+  "adapter": "gefm",
+  "backbone": "scbert",
+  "checkpoint_path": "workspace/models/panglao_pretrain.pth",
+  "model_args_path": "workspace/assets/args.json",
+  "max_tokens": 16907,
+  "gene_column": "feature_name",
+  "mask_ratio": 0.15,
+  "cell_microbatch_size": 1,
+  "defense": "none",
+  "seed": 42,
+  "learning_rate": 0.0001,
+  "dp": {
+    "epsilon": 2,
+    "delta": 1e-05,
+    "clip_norm": 1,
+    "adjacency": "add_remove"
+  }
+}

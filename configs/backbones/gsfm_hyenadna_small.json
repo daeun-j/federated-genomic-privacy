@@ -1,0 +1,30 @@
+{
+  "adapter": "gsfm",
+  "backbone": "hyenadna-small",
+  "manifest": "/data/gsfm/candidates.jsonl.gz",
+  "output": "runs/gsfm_none_s42",
+  "defense": "none",
+  "seed": 42,
+  "rounds": 20,
+  "evaluate_rounds": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "local_epochs": 1,
+  "learning_rate": 0.0001,
+  "device": "cuda:0",
+  "max_tokens": 12000,
+  "local_training_unit": "donor",
+  "public_normalizer": 2048,
+  "dp": {
+    "epsilon": 2,
+    "delta": 1e-05,
+    "clip_norm": 1,
+    "public_normalizer": 2048,
+    "adjacency": "add_remove",
+    "public_roster": "/data/gsfm/candidate_roster.jsonl"
+  },
+  "lora": null
+}

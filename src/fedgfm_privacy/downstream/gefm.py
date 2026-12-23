@@ -24,3 +24,4 @@ def cell_type_clustering_ari(
         raise ValueError("At least two held-out cell types are required.")
     predicted = KMeans(n_clusters=n_clusters, random_state=seed, n_init=n_init).fit_predict(x)
     return float(adjusted_rand_score(labels, predicted))
+

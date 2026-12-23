@@ -1,0 +1,113 @@
+{
+  "hyenadna-small": {
+    "family": "GSFM",
+    "template": "gsfm_hyenadna_small",
+    "repository": "LongSafari/hyenadna-small-32k-seqlen-hf",
+    "folder": "hyenadna-small",
+    "max_tokens": 32770,
+    "lora": null,
+    "revision": "8fe770c78eb13fe33bf81501612faeddf4d6f331",
+    "expected_weight_sha256": {
+      "model.safetensors": "b7a1c9479248edf27691b189bb6657256f1705e560cadc64d6431633932cafa1"
+    },
+    "finetuning_mode": "full"
+  },
+  "hyenadna-medium": {
+    "family": "GSFM",
+    "template": "gsfm_hyenadna_medium",
+    "repository": "LongSafari/hyenadna-medium-450k-seqlen-hf",
+    "folder": "hyenadna-medium",
+    "max_tokens": 32770,
+    "lora": null,
+    "revision": "42dedd4d374eac0fb8168549e546a3472fbd27ae",
+    "expected_weight_sha256": {
+      "model.safetensors": "3a4e6386b1e469130e7fd2e9aab2afa3d71ba5bfa58a19b284d13e4317cc25cb"
+    },
+    "finetuning_mode": "full"
+  },
+  "hyenadna-large": {
+    "family": "GSFM",
+    "template": "gsfm_hyenadna_large",
+    "repository": "LongSafari/hyenadna-large-1m-seqlen-hf",
+    "folder": "hyenadna-large",
+    "max_tokens": 32770,
+    "lora": null,
+    "revision": "0a629abf9c7f85b4ec9aa6a1aefa3adcf1907446",
+    "expected_weight_sha256": {
+      "model.safetensors": "deafb53209bfafb314d14bd81108546a34d473c07ed7ab7a355674376b56ad12"
+    },
+    "finetuning_mode": "full"
+  },
+  "geneformer-v1-10m": {
+    "family": "GEFM",
+    "template": "gefm_geneformer_v1",
+    "repository": "ctheodoris/Geneformer",
+    "folder": "Geneformer-V1-10M",
+    "max_tokens": 2048,
+    "expected_weight_sha256": {
+      "model.safetensors": "a5e33a757431643b3697de7ef6127950cdc49e06e58d4266b3a3ab191b683f14"
+    },
+    "revision": "1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5",
+    "lora": null,
+    "finetuning_mode": "full"
+  },
+  "geneformer-v1-12l": {
+    "family": "GEFM",
+    "template": "gefm_geneformer_v1_12l",
+    "repository": "ctheodoris/Geneformer",
+    "folder": "Geneformer-V1-12L",
+    "max_tokens": 2048,
+    "expected_weight_sha256": {
+      "pytorch_model.bin": "812f8d85e5ecf9d64c268f052f6ece2c1906bc4f1aecf70d5144b2598386b615"
+    },
+    "revision": "31bf641d0f173a18a5e06d9a6574bb0d3fe5edc1",
+    "lora": null,
+    "finetuning_mode": "full"
+  },
+  "dnabert2": {
+    "family": "GSFM",
+    "template": "gsfm_dnabert2",
+    "repository": "zhihan1996/DNABERT-2-117M",
+    "folder": "dnabert2",
+    "max_tokens": 32770,
+    "lora": null,
+    "requires_reviewed_no_flash_code": true,
+    "expected_weight_sha256": {
+      "pytorch_model.bin": "7ff39ec77a484dd01070a41bfd6e95cdd7247bec80fe357ab43a4be33687aeba"
+    },
+    "revision": "7bce263b15377fc15361f52cfab88f8b586abda0",
+    "compatibility_repository": "quietflamingo/dnabert2-no-flashattention",
+    "compatibility_revision": "813031b2bf86d9e960a027e2734c908009f31601",
+    "finetuning_mode": "full"
+  },
+  "generator-v2-1.2b": {
+    "family": "GSFM",
+    "template": "gsfm_generator_v2",
+    "repository": "GenerTeam/GENERator-v2-eukaryote-1.2b-base",
+    "folder": "generator-v2-1.2b",
+    "max_tokens": 32770,
+    "lora": null,
+    "large_model": true,
+    "revision": "c41b0018da9ee13b9e96ee54647de8da381ccd72",
+    "expected_weight_sha256": {
+      "model.safetensors": "c007687ff52ae8dadaa894539eed3fb24f21be09a46a6ad394ea9eb3a778cb1a"
+    },
+    "finetuning_mode": "full"
+  },
+  "scbert": {
+    "family": "GEFM",
+    "template": "gefm_scbert",
+    "folder": "scbert/panglao_pretrain.pth",
+    "max_tokens": 2048,
+    "lora": null,
+    "finetuning_mode": "full",
+    "source_full_axis_tokens": 16907,
+    "mirror_repository": "btraven/scbert-panglao-pretrain",
+    "revision": "cbf8b4eb68bb3a17dce9aad7250b5d027fe1f2b6",
+    "expected_weight_sha256": {
+      "panglao_pretrain.pth": "aa27109136580b24a1b985f63d0ba31f22490d09e71b13d1793cbff38619dfe3"
+    },
+    "cell_microbatch_size": 8,
+    "checkpoint_origin": "versioned mirror; original-release byte identity not independently certified"
+  }
+}

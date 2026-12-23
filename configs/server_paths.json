@@ -1,0 +1,120 @@
+{
+  "work_root": "workspace/run_v2",
+  "device": "cuda:0",
+  "public_normalizer": {
+    "GSFM": 4096,
+    "GEFM": 256
+  },
+  "protocol": {
+    "rounds": 200,
+    "checkpoints": [
+      1,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "seeds": [
+      42,
+      123,
+      2024
+    ],
+    "representatives": [
+      "hyenadna-small",
+      "scgpt"
+    ],
+    "epsilons": [
+      0.5,
+      1,
+      2,
+      4,
+      8,
+      16,
+      20
+    ],
+    "size_fractions": [
+      0.25,
+      0.5
+    ],
+    "include_dp": true,
+    "include_shadow": true,
+    "include_ablation": true,
+    "query_seed": 1729,
+    "save_client_uploads": true
+  },
+  "utility": {
+    "GSFM": {
+      "sources": [
+        {
+          "path": "workspace/curated_benchmark.csv",
+          "task": "REPLACE_WITH_REAL_TASK_NAME",
+          "sequence_column": "sequence",
+          "label_column": "label",
+          "split_column": "split",
+          "group_column": "locus_id",
+          "group_unit": "genomic_locus"
+        }
+      ]
+    },
+    "GEFM": {
+      "label_column": "cell_type"
+    }
+  },
+  "gsfm": {
+    "vcf": "workspace/ALL.chr1.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+    "reference_fasta": "workspace/Homo_sapiens.GRCh37.75.dna.chromosome.1.fa",
+    "panel": "workspace/integrated_call_samples_v3.20130502.ALL.panel",
+    "vcf_assembly": "GRCh37",
+    "reference_assembly": "GRCh37"
+  },
+  "gefm": {
+    "sites": {
+      "site_0": "workspace/site_0.h5ad",
+      "site_1": "workspace/site_1.h5ad",
+      "site_2": "workspace/site_2.h5ad",
+      "site_3": "workspace/site_3.h5ad"
+    },
+    "donor_column": "donor_id",
+    "donor_map": {}
+  },
+  "models": {
+    "gsfm_hyenadna_small": {
+      "checkpoint_path": "workspace/hyenadna-small"
+    },
+    "gsfm_hyenadna_medium": {
+      "checkpoint_path": "workspace/hyenadna-medium"
+    },
+    "gsfm_hyenadna_large": {
+      "checkpoint_path": "workspace/hyenadna-large"
+    },
+    "gsfm_dnabert2": {
+      "checkpoint_path": "workspace/dnabert2-no-flashattention"
+    },
+    "gsfm_generator_v2": {
+      "checkpoint_path": "workspace/generator-v2-1.2b"
+    },
+    "gefm_scgpt": {
+      "checkpoint_path": "workspace/best_model.pt",
+      "vocab_path": "workspace/vocab.json",
+      "model_args_path": "workspace/model_constructor.json",
+      "gene_column": "feature_name"
+    },
+    "gefm_geneformer_v1": {
+      "checkpoint_path": "workspace/Geneformer-V1-10M",
+      "vocab_path": "workspace/token_dictionary_gc30M.pkl",
+      "gene_median_path": "workspace/gene_median_dictionary_gc30M.pkl"
+    },
+    "gefm_geneformer_v2_104m": {
+      "checkpoint_path": "workspace/Geneformer-V2-104M",
+      "vocab_path": "workspace/token_dictionary.pkl",
+      "gene_median_path": "workspace/gene_median_dictionary.pkl"
+    },
+    "gefm_geneformer_v2_316m": {
+      "checkpoint_path": "workspace/Geneformer-V2-316M",
+      "vocab_path": "workspace/token_dictionary.pkl",
+      "gene_median_path": "workspace/gene_median_dictionary.pkl"
+    }
+  }
+}

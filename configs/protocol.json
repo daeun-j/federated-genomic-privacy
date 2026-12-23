@@ -1,0 +1,92 @@
+{
+  "schema": "fedgfm-bounded-donor-protocol-v1",
+  "rounds": 50,
+  "checkpoints": [
+    50
+  ],
+  "final_seeds": [
+    42
+  ],
+  "development_seed": 5101,
+  "epsilon_grid": [
+    1,
+    4,
+    16
+  ],
+  "clip_candidates": [
+    0.1,
+    1.0
+  ],
+  "lf_candidates": [
+    "lf_00",
+    "lf_01"
+  ],
+  "as_candidates": [
+    "as_00",
+    "as_02"
+  ],
+  "max_validation_utility_drop": 0.02,
+  "utility_tolerances": {
+    "GSFM": 0.01,
+    "GEFM": 0.02
+  },
+  "bootstrap_repeats": 2000,
+  "target_data_used_for_selection": false,
+  "test_utility_used_for_selection": false,
+  "default_sensitivities": false,
+  "numerical_failure": "record_explicit_nonfinite_failure_and_exclude_only_that_arm",
+  "scope": "representatives_two_protocols_extensions_donor_matched",
+  "representatives": [],
+  "excluded_models": [
+    "scgpt",
+    "geneformer-v2-104m",
+    "geneformer-v2-316m"
+  ],
+  "utility_bootstrap_seed": 1729,
+  "attack_bootstrap_seed": 42,
+  "development_crossfit_seed": 1729,
+  "batch_size": 4,
+  "primary_methods": [
+    "none",
+    "leakage_filter",
+    "advsmooth",
+    "donor_cdp",
+    "donor_ldp",
+    "ldp_fed",
+    "nbafl",
+    "fedsel",
+    "relax_loss",
+    "soteria"
+  ],
+  "final_epsilon": 4,
+  "lr_source": "published_or_optional_site_search",
+  "local_epochs": 1,
+  "weight_decay": 0.01,
+  "gradient_clip": null,
+  "model_search_reference_learning_rate": 0.0001,
+  "model_batch_sizes": {},
+  "exposure_local_epochs": 4,
+  "utility_suites": [
+    "genomic_benchmarks"
+  ],
+  "utility_nt_tasks": [
+    "H2AFZ",
+    "H3K27ac",
+    "H3K27me3",
+    "H3K36me3",
+    "H3K4me1",
+    "H3K4me2",
+    "H3K4me3",
+    "H3K9ac",
+    "H3K9me3",
+    "H4K20me1",
+    "promoter_all",
+    "promoter_no_tata",
+    "promoter_tata",
+    "enhancers",
+    "enhancers_types",
+    "splice_sites_all"
+  ],
+  "utility_train_cap": 2000,
+  "utility_eval_cap": 500
+}

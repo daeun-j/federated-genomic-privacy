@@ -1,0 +1,518 @@
+{
+  "scope": "reference parameter replay; not evidence of a new tuning run",
+  "small_full_parameter_override": true,
+  "models": {
+    "hyenadna-small": {
+      "learning_rate": 3e-05,
+      "defenses": {
+        "advsmooth": {
+          "kappa": 0.04
+        },
+        "leakage_filter": {
+          "alpha_parallel": 0.9,
+          "alpha_perp": 0.2,
+          "beta": 0.1,
+          "eps": 1e-12,
+          "eta": 0.05,
+          "history_window": 5,
+          "low_frequency_fraction": 0.4,
+          "recompute_every": 5,
+          "residual_threshold": 0.1,
+          "rho": 0.3,
+          "svd_rtol": null
+        }
+      },
+      "donor_dp": {
+        "donor_cdp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        },
+        "donor_ldp": {
+          "epsilon": 4,
+          "clip_norm": 1.0,
+          "delta": 1e-05
+        }
+      },
+      "adapted_defenses": {
+        "ldp_fed": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 1e-05,
+          "delta": 1e-05,
+          "epsilon": 1.0,
+          "selection": "post_noise_per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "nbafl": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 0.001,
+          "noise_multiplier": 1.0
+        },
+        "fedsel": {
+          "error_feedback": false,
+          "selection": "per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "relax_loss": {
+          "alpha": 0.5,
+          "criterion_unit": "native_prediction_microbatch",
+          "upper": 1.0
+        },
+        "soteria": {
+          "calibration": "first_training_query_per_site_at_initial_checkpoint",
+          "pruning_rate": 0.8,
+          "refresh": "fixed_initial_site_mask",
+          "sensitivity": "exact_input_embedding_jacobian"
+        }
+      }
+    },
+    "hyenadna-medium": {
+      "learning_rate": 0.0003,
+      "defenses": {
+        "advsmooth": {
+          "kappa": 0.04
+        },
+        "leakage_filter": {
+          "alpha_parallel": 0.9,
+          "alpha_perp": 0.2,
+          "beta": 0.1,
+          "eps": 1e-12,
+          "eta": 0.05,
+          "history_window": 5,
+          "low_frequency_fraction": 0.4,
+          "recompute_every": 5,
+          "residual_threshold": 0.1,
+          "rho": 0.3,
+          "svd_rtol": null
+        }
+      },
+      "donor_dp": {
+        "donor_cdp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        },
+        "donor_ldp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        }
+      },
+      "adapted_defenses": {
+        "ldp_fed": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 1e-05,
+          "delta": 1e-05,
+          "epsilon": 1.0,
+          "selection": "post_noise_per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "nbafl": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 0.001,
+          "noise_multiplier": 1.0
+        },
+        "fedsel": {
+          "error_feedback": false,
+          "selection": "per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "relax_loss": {
+          "alpha": 0.5,
+          "criterion_unit": "native_prediction_microbatch",
+          "upper": 1.0
+        },
+        "soteria": {
+          "calibration": "first_training_query_per_site_at_initial_checkpoint",
+          "pruning_rate": 0.8,
+          "refresh": "fixed_initial_site_mask",
+          "sensitivity": "exact_input_embedding_jacobian"
+        }
+      }
+    },
+    "hyenadna-large": {
+      "learning_rate": 0.0003,
+      "defenses": {
+        "advsmooth": {
+          "kappa": 0.001
+        },
+        "leakage_filter": {
+          "alpha_parallel": 1.0,
+          "alpha_perp": 0.2,
+          "beta": 0.1,
+          "eps": 1e-12,
+          "eta": 0.1,
+          "history_window": 3,
+          "low_frequency_fraction": 0.2,
+          "recompute_every": 10,
+          "residual_threshold": 0.05,
+          "rho": 0.1,
+          "svd_rtol": null
+        }
+      },
+      "donor_dp": {
+        "donor_cdp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        },
+        "donor_ldp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        }
+      },
+      "adapted_defenses": {
+        "ldp_fed": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 1e-05,
+          "delta": 1e-05,
+          "epsilon": 1.0,
+          "selection": "post_noise_per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "nbafl": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 0.001,
+          "noise_multiplier": 1.0
+        },
+        "fedsel": {
+          "error_feedback": false,
+          "selection": "per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "relax_loss": {
+          "alpha": 0.5,
+          "criterion_unit": "native_prediction_microbatch",
+          "upper": 1.0
+        },
+        "soteria": {
+          "calibration": "first_training_query_per_site_at_initial_checkpoint",
+          "pruning_rate": 0.8,
+          "refresh": "fixed_initial_site_mask",
+          "sensitivity": "exact_input_embedding_jacobian"
+        }
+      }
+    },
+    "geneformer-v1-10m": {
+      "learning_rate": 0.0001,
+      "defenses": {
+        "advsmooth": {
+          "kappa": 0.001
+        },
+        "leakage_filter": {
+          "alpha_parallel": 1.0,
+          "alpha_perp": 0.2,
+          "beta": 0.1,
+          "eps": 1e-12,
+          "eta": 0.1,
+          "history_window": 3,
+          "low_frequency_fraction": 0.2,
+          "recompute_every": 10,
+          "residual_threshold": 0.05,
+          "rho": 0.1,
+          "svd_rtol": null
+        }
+      },
+      "donor_dp": {
+        "donor_cdp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        },
+        "donor_ldp": {
+          "epsilon": 4,
+          "clip_norm": 0.001,
+          "delta": 1e-05
+        }
+      },
+      "adapted_defenses": {
+        "ldp_fed": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 1e-05,
+          "delta": 1e-05,
+          "epsilon": 1.0,
+          "selection": "post_noise_per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "nbafl": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 0.001,
+          "noise_multiplier": 1.0
+        },
+        "fedsel": {
+          "error_feedback": false,
+          "selection": "per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "relax_loss": {
+          "alpha": 0.5,
+          "criterion_unit": "native_prediction_microbatch",
+          "upper": 1.0
+        },
+        "soteria": {
+          "calibration": "first_training_query_per_site_at_initial_checkpoint",
+          "pruning_rate": 0.8,
+          "refresh": "fixed_initial_site_mask",
+          "sensitivity": "exact_input_embedding_jacobian"
+        }
+      }
+    },
+    "geneformer-v1-12l": {
+      "learning_rate": 0.0003,
+      "defenses": {
+        "advsmooth": {
+          "kappa": 0.04
+        },
+        "leakage_filter": {
+          "alpha_parallel": 0.9,
+          "alpha_perp": 0.2,
+          "beta": 0.1,
+          "eps": 1e-12,
+          "eta": 0.05,
+          "history_window": 5,
+          "low_frequency_fraction": 0.4,
+          "recompute_every": 5,
+          "residual_threshold": 0.1,
+          "rho": 0.3,
+          "svd_rtol": null
+        }
+      },
+      "donor_dp": {
+        "donor_cdp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        },
+        "donor_ldp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        }
+      },
+      "adapted_defenses": {
+        "ldp_fed": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 1e-05,
+          "delta": 1e-05,
+          "epsilon": 1.0,
+          "selection": "post_noise_per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "nbafl": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 0.001,
+          "noise_multiplier": 1.0
+        },
+        "fedsel": {
+          "error_feedback": false,
+          "selection": "per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "relax_loss": {
+          "alpha": 0.5,
+          "criterion_unit": "native_prediction_microbatch",
+          "upper": 1.0
+        },
+        "soteria": {
+          "calibration": "first_training_query_per_site_at_initial_checkpoint",
+          "pruning_rate": 0.8,
+          "refresh": "fixed_initial_site_mask",
+          "sensitivity": "exact_input_embedding_jacobian"
+        }
+      }
+    },
+    "dnabert2": {
+      "learning_rate": 3e-05,
+      "defenses": {
+        "advsmooth": {
+          "kappa": 0.001
+        },
+        "leakage_filter": {
+          "alpha_parallel": 1.0,
+          "alpha_perp": 0.2,
+          "beta": 0.1,
+          "eps": 1e-12,
+          "eta": 0.1,
+          "history_window": 3,
+          "low_frequency_fraction": 0.2,
+          "recompute_every": 10,
+          "residual_threshold": 0.05,
+          "rho": 0.1,
+          "svd_rtol": null
+        }
+      },
+      "donor_dp": {
+        "donor_cdp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        },
+        "donor_ldp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        }
+      },
+      "adapted_defenses": {
+        "ldp_fed": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 1e-05,
+          "delta": 1e-05,
+          "epsilon": 1.0,
+          "selection": "post_noise_per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "nbafl": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 0.001,
+          "noise_multiplier": 1.0
+        },
+        "fedsel": {
+          "error_feedback": false,
+          "selection": "per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "relax_loss": {
+          "alpha": 0.5,
+          "criterion_unit": "native_prediction_microbatch",
+          "upper": 1.0
+        },
+        "soteria": {
+          "calibration": "first_training_query_per_site_at_initial_checkpoint",
+          "pruning_rate": 0.8,
+          "refresh": "fixed_initial_site_mask",
+          "sensitivity": "exact_input_embedding_jacobian"
+        }
+      }
+    },
+    "generator-v2-1.2b": {
+      "learning_rate": 3e-05,
+      "defenses": {
+        "advsmooth": {
+          "kappa": 0.04
+        },
+        "leakage_filter": {
+          "alpha_parallel": 1.0,
+          "alpha_perp": 0.2,
+          "beta": 0.1,
+          "eps": 1e-12,
+          "eta": 0.1,
+          "history_window": 3,
+          "low_frequency_fraction": 0.2,
+          "recompute_every": 10,
+          "residual_threshold": 0.05,
+          "rho": 0.1,
+          "svd_rtol": null
+        }
+      },
+      "donor_dp": {
+        "donor_cdp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        },
+        "donor_ldp": {
+          "epsilon": 4,
+          "clip_norm": 0.0001,
+          "delta": 1e-05
+        }
+      },
+      "adapted_defenses": {
+        "ldp_fed": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 1e-05,
+          "delta": 1e-05,
+          "epsilon": 1.0,
+          "selection": "post_noise_per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "nbafl": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 0.001,
+          "noise_multiplier": 1.0
+        },
+        "fedsel": {
+          "error_feedback": false,
+          "selection": "per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "relax_loss": {
+          "alpha": 0.5,
+          "criterion_unit": "native_prediction_microbatch",
+          "upper": 1.0
+        },
+        "soteria": {
+          "calibration": "first_training_query_per_site_at_initial_checkpoint",
+          "pruning_rate": 0.8,
+          "refresh": "fixed_initial_site_mask",
+          "sensitivity": "exact_input_embedding_jacobian"
+        }
+      }
+    },
+    "scbert": {
+      "learning_rate": 3e-05,
+      "defenses": {
+        "advsmooth": {
+          "kappa": 0.001
+        },
+        "leakage_filter": {
+          "alpha_parallel": 0.9,
+          "alpha_perp": 0.2,
+          "beta": 0.1,
+          "eps": 1e-12,
+          "eta": 0.05,
+          "history_window": 5,
+          "low_frequency_fraction": 0.4,
+          "recompute_every": 5,
+          "residual_threshold": 0.1,
+          "rho": 0.3,
+          "svd_rtol": null
+        }
+      },
+      "donor_dp": {
+        "donor_cdp": {
+          "epsilon": 4,
+          "clip_norm": 0.1,
+          "delta": 1e-05
+        },
+        "donor_ldp": {
+          "epsilon": 4,
+          "clip_norm": 1.0,
+          "delta": 1e-05
+        }
+      },
+      "adapted_defenses": {
+        "ldp_fed": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 1e-05,
+          "delta": 1e-05,
+          "epsilon": 1.0,
+          "selection": "post_noise_per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "nbafl": {
+          "adjacency": "replace_one_site",
+          "clip_norm": 0.001,
+          "noise_multiplier": 1.0
+        },
+        "fedsel": {
+          "error_feedback": false,
+          "selection": "per_tensor_topk",
+          "selection_ratio": 0.8
+        },
+        "relax_loss": {
+          "alpha": 0.5,
+          "criterion_unit": "native_prediction_microbatch",
+          "upper": 1.0
+        },
+        "soteria": {
+          "calibration": "first_training_query_per_site_at_initial_checkpoint",
+          "pruning_rate": 0.8,
+          "refresh": "fixed_initial_site_mask",
+          "sensitivity": "exact_input_embedding_jacobian"
+        }
+      }
+    }
+  }
+}

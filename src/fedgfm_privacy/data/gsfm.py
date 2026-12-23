@@ -158,3 +158,4 @@ def build_gsfm_windows(
     }
     (out / "client_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return counts
+

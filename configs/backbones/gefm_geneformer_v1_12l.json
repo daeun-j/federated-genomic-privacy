@@ -1,0 +1,21 @@
+{
+  "adapter": "gefm",
+  "backbone": "geneformer-v1-12l",
+  "checkpoint_path": "workspace/models/Geneformer-V1-12L",
+  "checkpoint_source_revision": "31bf641d0f173a18a5e06d9a6574bb0d3fe5edc1",
+  "checkpoint_source_subfolder": "gf-12L-30M-i2048",
+  "vocab_path": "workspace/assets/token_dictionary.pkl",
+  "gene_median_path": "workspace/assets/gene_median_dictionary.pkl",
+  "max_tokens": 2048,
+  "include_special_tokens": false,
+  "mask_ratio": 0.15,
+  "defense": "none",
+  "seed": 42,
+  "learning_rate": 0.0001,
+  "dp": {
+    "epsilon": 2,
+    "delta": 1e-05,
+    "clip_norm": 1,
+    "adjacency": "add_remove"
+  }
+}

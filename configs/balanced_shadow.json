@@ -1,0 +1,27 @@
+{
+  "profile": "gsfm_v5_balanced_shadow",
+  "parent_profile": "donor_membership_v4",
+  "protocol_version": "2026-10-28-balanced-shadow-v5",
+  "split_seed": 42,
+  "role_counts": {
+    "train": 100,
+    "holdout": 120,
+    "validation": 8,
+    "shadow_train": 100,
+    "shadow_holdout": 100,
+    "calibration_nonmember": 0
+  },
+  "evaluation_mode": "retrospective_frozen_attacker_ROC",
+  "primary_fpr": 0.05,
+  "secondary_fprs": [
+    0.01
+  ],
+  "confirmatory_1pct_FPR": false,
+  "assignment": "Anchor original train/shadow_train/validation and existing shadow nonmembers; move80 target nonmembers by ancestry quotas and deterministic fine-population deficit priority, never attack scores.",
+  "evaluation": "Donor AUROC and TPR@5%FPR with CI primary; TPR@1%FPR with CI exploratory. Report actual FP/N and achieved FPR without interpolation; seeds/windows are not independent donors.",
+  "source_subset": "Exactly the same 428 published-QC-passing actual-32kb input-disjoint people as the archived sensitivity freeze; no sequence or donor recruitment change.",
+  "relatedness_scope": "Published HGDP+1kGP quality/relatedness/duplicate flags, not a new genome-wide kinship analysis.",
+  "native_context": "Two common loci x two complete phased haplotypes per donor, no truncation. Tokenizer/finite-loss/backward/context and native-input-collision preflight is required separately for all five GSFM backbones.",
+  "small_auxiliary_limitations": "Eight reserve donors limit allele replacement coverage; independent labelled utility remains separate. Low-FPR tails and population mismatch must be reported.",
+  "training_ready": false
+}

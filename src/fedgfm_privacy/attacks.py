@@ -64,3 +64,4 @@ def reconstruction_loss_score(loss: float | torch.Tensor) -> float:
     value = float(loss.detach().item()) if isinstance(loss, torch.Tensor) else float(loss)
     return -value
 
+

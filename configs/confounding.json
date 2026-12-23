@@ -1,0 +1,55 @@
+{
+  "profile": "donor_confounding_v2",
+  "identity_and_split_profile": "donor_membership_v2",
+  "primary_condition": "same_exact_cell_type_assay_and_author_study_within_each_tissue",
+  "split_strata": ["tissue", "source_study", "assay", "cell_type"],
+  "role_counts_fixed_before_QC_balance": true,
+  "QC_balance": {
+    "features": ["log1p_median_library_size", "log1p_median_detected_genes", "mitochondrial_fraction_when_observed"],
+    "method": "prespecified_within_membership_signature_pair_swaps_preserving_all_role_counts",
+    "target_model_or_MIA_scores_used": false,
+    "metadata_baseline_performance_used_to_select_split": false,
+    "raw_library_size_is_a_depth_proxy_not_sequencing_read_count": true
+  },
+  "metadata_only_baseline": {
+    "fit_roles": ["shadow_train", "shadow_holdout"],
+    "evaluate_roles": ["train", "holdout"],
+    "features": ["tissue", "source_study", "assay", "observed_physical_batch", "cell_type_proportions", "raw_QC"],
+    "excluded_features": ["donor_id", "aliases", "candidate_id", "role", "filenames", "model_scores", "target_truth"],
+    "models": ["fixed_logistic_C1", "fixed_random_forest_depth3_minleaf5"],
+    "preprocessing_fit": "shadow_data_only",
+    "target_label_hyperparameter_selection": false,
+    "score_orientation": "larger_is_member_no_target_label_flip",
+    "bootstrap_unit": "donor_within_study_and_membership_class",
+    "bootstrap_repeats": 1000,
+    "seed": 42,
+    "label_status_before_FL": "planned_target_partition_not_verified_actual_training_use"
+  },
+  "within_study_analysis": {
+    "group_by": ["tissue", "source_study"],
+    "donor_score_aggregation": "frozen_donor_membership_v2_rule",
+    "model_membership_signal_status": "not_run_until_FL_or_pretrained_control_scores_exist",
+    "never_pool_raw_scores_across_studies": true
+  },
+  "composition_comparison": {
+    "conditions": ["primary_same_cell_type", "mixed_known_cell_types_same_assay"],
+    "same_donors_and_roles": true,
+    "cells_per_donor_per_condition": 64,
+    "probes_per_donor": 4,
+    "cells_per_probe": 16,
+    "same_cell_ranking_seed_across_conditions": true,
+    "different_training_datasets_require_separate_matched_FL_runs": true,
+    "cross_querying_a_primary_trained_model_is_not_the_composition_control_experiment": true,
+    "single_type_sources_have_no_composition_contrast": true
+  },
+  "batch_and_causal_limits": {
+    "physical_batch_column": null,
+    "donor_id_must_not_substitute_for_batch": true,
+    "missing_batch_metadata": "unobserved_not_controlled",
+    "one_to_one_donor_batch": "not_identifiable_from_current_data",
+    "needed_for_separation": "multiple_donors_in_verified_shared_batches_or_documented_independent_batches_of_the_same_donor",
+    "batch_correction_applied": false,
+    "if_added_fit_on": "target_training_or_independent_reference_only_then_frozen_application",
+    "no_GEFM_genetic_causation_claim_without_genotype_data": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "profile": "gsfm_v4_sequence_disjoint_exploratory",
+  "parent_profile": "donor_membership_v4",
+  "confirmatory_1pct_FPR": false,
+  "reason": "Superseded by sequence_cohort.json. Preserve the original six-role 100/80 allocation as an archived sensitivity arm; do not use this profile for the revised primary experiment.",
+  "split_seed": 42,
+  "role_counts": {
+    "train": 100,
+    "holdout": 80,
+    "validation": 28,
+    "shadow_train": 100,
+    "shadow_holdout": 40,
+    "calibration_nonmember": 80
+  },
+  "source_subset": "428 of 449 real-32kb exact-input-disjoint candidates also pass published HGDP+1kGP high_quality=true, release_related=false, release_duplicate=false flags.",
+  "relatedness_scope": "Published metadata filter, not a fresh kinship analysis of the 32kb windows.",
+  "assignment": "New six-role seeded assignment; ancestry-matched target/shadow training totals and calibration/test nonmember totals, source-population floor/ceiling quotas; no v3 roles or attack outcomes.",
+  "evaluation": "Donor-level original-direction AUROC with ancestry/population counts and supported uncertainty. No confirmatory 1% FPR claim.",
+  "native_context": "HyenaDNA-small-32k metadata supports these character-token spans; actual tokenizer/forward check is still required. Other backbones are not automatically supported.",
+  "training_ready": false
+}

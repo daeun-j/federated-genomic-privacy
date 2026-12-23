@@ -1,0 +1,14 @@
+{
+  "sites": {
+    "Lung": "/data/cellxgene/lung.h5ad",
+    "Liver": "/data/cellxgene/liver.h5ad",
+    "Breast": "/data/cellxgene/breast.h5ad",
+    "Brain": "/data/cellxgene/brain.h5ad"
+  },
+  "donor_column": "donor_id",
+  "probe_batch_size": 16,
+  "drop_incomplete_batches": true,
+  "max_cells_per_donor": 512,
+  "seed": 42,
+  "donor_map": {}
+}

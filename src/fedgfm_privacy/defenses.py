@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import math
-from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from typing import Any
@@ -12,6 +11,8 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+
+from .manuscript_defenses import LEAKAGE_FILTER_DEFAULTS, LeakageFilter
 
 Update = dict[str, torch.Tensor]
 
@@ -242,86 +243,6 @@ class Soteria:
         return [self._one(update) for update in client_updates]
 
 
-class LeakageFilter:
-    """Targeted adaptive update filter exposed as a single defense.
-
-    The implementation preserves the three-stage execution used by the
-    experiment code while keeping the internal stages private to this class.
-    """
-
-    name = "leakage_filter"
-
-    def __init__(
-        self,
-        mask_sparsity: float = 0.3,
-        sensitivity_threshold: float = 0.1,
-        adaptation_window: int = 10,
-        orthogonal_strength: float = 0.8,
-        redirect_threshold: float = 0.1,
-        spectral_threshold: float = 0.1,
-        filter_strength: float = 0.7,
-    ):
-        self.mask_sparsity = float(mask_sparsity)
-        self.sensitivity_threshold = float(sensitivity_threshold)
-        self.adaptation_window = int(adaptation_window)
-        self.orthogonal_strength = float(orthogonal_strength)
-        self.redirect_threshold = float(redirect_threshold)
-        self.spectral_threshold = float(spectral_threshold)
-        self.filter_strength = float(filter_strength)
-        self.sensitivity_history: dict[str, list[float]] = defaultdict(list)
-        self.thresholds = defaultdict(lambda: self.sensitivity_threshold)
-        self.spectral_history: dict[str, list[float]] = defaultdict(list)
-
-    @staticmethod
-    def _layer(name: str) -> str:
-        return ".".join(name.split(".")[:2])
-
-    def _sensitivity_filter(self, value: torch.Tensor, layer: str) -> torch.Tensor:
-        norm = float(value.norm())
-        score = float(value.var()) * norm / (1.0 + norm) if value.numel() > 1 else 0.0
-        history = self.sensitivity_history[layer]
-        history.append(score)
-        if len(history) > self.adaptation_window:
-            del history[:-self.adaptation_window]
-            self.thresholds[layer] = float(torch.quantile(torch.tensor(history), 0.8))
-        threshold = self.thresholds[layer]
-        if score > threshold:
-            protection = min(0.8, score - threshold)
-            return value * (1.0 - protection * self.mask_sparsity)
-        return value * 0.98
-
-    def _redirect(self, value: torch.Tensor) -> torch.Tensor:
-        risk = float(value.norm()) / (1.0 + float(value.norm()))
-        if risk > self.redirect_threshold:
-            damping = 1.0 - self.orthogonal_strength * min(
-                1.0, (risk - self.redirect_threshold) * 2.0
-            )
-            return value * damping
-        return value * 0.99
-
-    def _spectral_filter(self, value: torch.Tensor, layer: str) -> torch.Tensor:
-        variance = float(value.var()) if value.numel() > 1 else 0.0
-        signature = variance / (1.0 + abs(float(value.mean())))
-        history = self.spectral_history[layer]
-        history.append(signature)
-        if len(history) > 15:
-            del history[:-15]
-        if signature <= self.spectral_threshold:
-            return value
-        ratio = self.filter_strength * min(1.0, signature / self.spectral_threshold)
-        return (value + torch.randn_like(value) * 0.01 * ratio) * (1.0 - 0.1 * ratio)
-
-    def _one(self, update: Mapping[str, torch.Tensor]) -> Update:
-        output = {}
-        for name, value in update.items():
-            layer = self._layer(name)
-            defended = self._sensitivity_filter(value, layer)
-            defended = self._redirect(defended)
-            output[name] = self._spectral_filter(defended, layer)
-        return output
-
-    def apply(self, client_updates: Sequence[Mapping[str, torch.Tensor]]) -> list[Update]:
-        return [self._one(update) for update in client_updates]
 
 
 @dataclass(frozen=True)
@@ -367,6 +288,10 @@ class AdvSmooth:
         for name, value in update.items():
             if not isinstance(value, torch.Tensor):
                 raise TypeError(f"{label}[{name!r}] is not a torch.Tensor")
+            if value.is_complex():
+                raise TypeError(f"{label}[{name!r}] must be a real tensor")
+            if value.is_floating_point() and not torch.isfinite(value).all():
+                raise ValueError(f"{label}[{name!r}] must contain only finite values")
 
     @staticmethod
     def _floating_dimension(update: Mapping[str, torch.Tensor]) -> int:
@@ -374,12 +299,12 @@ class AdvSmooth:
 
     @staticmethod
     def _floating_norm(update: Mapping[str, torch.Tensor]) -> float:
-        # Keep full tensors on their current devices and transfer one scalar per
-        # tensor, which avoids a large CPU float64 copy for 100M+ parameter models.
+        # Accumulate each norm in float64 and transfer only its scalar. This also
+        # preserves small/large float64 updates instead of silently casting to float32.
         total = 0.0
         for value in update.values():
             if value.is_floating_point():
-                total = math.hypot(total, float(value.detach().float().norm().item()))
+                total = math.hypot(total, float(value.detach().norm(p=2, dtype=torch.float64).item()))
         return total
 
     @staticmethod
@@ -419,20 +344,19 @@ class AdvSmooth:
             raise ValueError("aggregated_update contains no floating-point tensors")
 
         update_norm = self._floating_norm(aggregated_update)
+        if not math.isfinite(update_norm):
+            raise ValueError('Update norm exceeds the working floating-point range')
         sigma = self.kappa * update_norm / math.sqrt(dimension)
         output: Update = {}
-        noises: Update = {}
+        noise_norm = 0.0
         for name, value in aggregated_update.items():
             if not value.is_floating_point() or sigma == 0.0:
                 output[name] = value.detach().clone()
-                if value.is_floating_point():
-                    noises[name] = torch.zeros_like(value)
                 continue
             noise = self._noise_like(value, sigma, generator)
-            noises[name] = noise
+            noise_norm = math.hypot(noise_norm, float(noise.norm(p=2, dtype=torch.float64).item()))
             output[name] = value.detach().clone().add_(noise)
 
-        noise_norm = self._floating_norm(noises)
         self.last_stats = AdvSmoothStats(
             kappa=self.kappa,
             dimension=dimension,
@@ -519,6 +443,18 @@ class AdvSmooth:
 
         return self.last_stats.to_dict() if self.last_stats is not None else {}
 
+    def get_settings(self) -> dict[str, float]:
+        return {'kappa': self.kappa}
+
+
+def targeted_defense_defaults(name: str) -> dict:
+    """Resolved manuscript settings recorded by both the driver and sweep planner."""
+    if name == 'leakage_filter':
+        return dict(LEAKAGE_FILTER_DEFAULTS)
+    if name == 'advsmooth':
+        return {'kappa': 0.01}
+    return {}
+
 
 AVAILABLE_DEFENSES = (
     "none",
@@ -557,3 +493,4 @@ def build_defense(name: str, *, model: nn.Module | None = None, **kwargs: Any):
     if key not in constructors:
         raise ValueError(f"Unknown defense {name!r}. Available: {AVAILABLE_DEFENSES}")
     return constructors[key](**kwargs)
+

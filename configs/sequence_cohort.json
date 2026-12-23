@@ -1,0 +1,25 @@
+{
+  "profile": "gsfm_v4_donor_5pct_primary",
+  "parent_profile": "donor_membership_v4",
+  "protocol_version": "2026-10-27-5pct-primary",
+  "split_seed": 42,
+  "role_counts": {
+    "train": 100,
+    "holdout": 200,
+    "validation": 8,
+    "shadow_train": 100,
+    "shadow_holdout": 20,
+    "calibration_nonmember": 0
+  },
+  "evaluation_mode": "retrospective_frozen_attacker_ROC",
+  "primary_fpr": 0.05,
+  "secondary_fprs": [0.01],
+  "confirmatory_1pct_FPR": false,
+  "assignment": "Source-only seeded allocation with population floor/ceiling quotas and equal ancestry counts in target and shadow training. No old labels or attack results are used.",
+  "evaluation": "Donor-level empirical TPR at FPR <=5% primary, <=1% secondary; original-direction AUROC, achieved FPR, FP/N and crossed seed/donor bootstrap CI. The 200 final nonmembers never fit or select an attacker. Test labels define the retrospective ROC only, not a deployable threshold.",
+  "source_subset": "Exactly the same 428 published-QC-passing actual-32kb input-disjoint people as the archived sensitivity freeze; no sequence or donor recruitment change.",
+  "relatedness_scope": "Published HGDP+1kGP quality/relatedness/duplicate flags, not a new genome-wide kinship analysis.",
+  "native_context": "Two common loci x two complete phased haplotypes per donor, no truncation. Tokenizer/finite-loss/backward/context and native-input-collision preflight is required separately for all five GSFM backbones.",
+  "small_auxiliary_limitations": "Only 20 attack-fit negative donors and 8 validation donors; adaptive attack training and utility selection uncertainty must be disclosed. Use an independent labelled downstream benchmark for utility, not 8 donors as a precision claim.",
+  "training_ready": false
+}

@@ -1,0 +1,59 @@
+{
+  "profile": "final_donor_protocol_v1",
+  "seed": 42,
+  "rounds": 200,
+  "seeds": [42, 123, 2024, 3407, 1729],
+  "evaluate_rounds": [1, 5, 10, 20, 50, 100, 200],
+  "role_counts": {"train": 400, "holdout": 1000, "validation": 100, "shadow_train": 400, "shadow_holdout": 400},
+  "minimum_queried_members": 100,
+  "minimum_donors_per_site": 50,
+  "minimum_nonmembers": 1000,
+  "preferred_nonmembers_for_tighter_precision": 10000,
+  "primary_scope": "pooled_unique_donors_same_shadow_classifier_probabilities",
+  "site_specific_1pct_claim": false,
+  "size_fractions": [0.25, 0.5],
+  "bootstrap_repeats": 10000,
+  "review": {
+    "include_dp": true,
+    "include_dp_shadow": true,
+    "epsilons": [0.5, 1, 2, 4, 8, 16, 32],
+    "delta": 0.00001,
+    "public_normalizer": 4096,
+    "adaptive_calibration": "heldout_donors",
+    "calibration_fraction": 0.25,
+    "utility_tolerances": {"GSFM": 0.01, "GEFM": 0.02},
+    "defense_variants": {
+      "leakage_filter": [{"name": "default", "kwargs": {}}, {"name": "strong_fft", "kwargs": {"beta": 0.25}}],
+      "advsmooth": [{"name": "default", "kwargs": {}}, {"name": "strong_noise", "kwargs": {"kappa": 0.02}}]
+    }
+  },
+  "gsfm": {
+    "query_loci": 10,
+    "query_blocks": 3,
+    "candidate_loci": 180,
+    "block_starts": [10000000, 90000000, 170000000],
+    "candidate_spacing": 250000,
+    "window_size": 10000,
+    "donors_per_site": null,
+    "query_haplotypes_per_locus": 1,
+    "variant_policy": "phased_SNP_only_indels_excluded_and_counted"
+  },
+  "gefm": {
+    "sites": {"site_0": "lung", "site_1": "liver", "site_2": "breast", "site_3": "brain"},
+    "census_version": "2025-11-08",
+    "split_strata": ["site", "source_study", "assay"],
+    "minimum_per_role_per_stratum": 2,
+    "small_stratum_policy": "exclude_before_roles_and_report",
+    "metadata_balance": true,
+    "batch_column": null,
+    "minimum_cells_per_donor": 128,
+    "cells_per_donor": 128,
+    "probe_cells": 16,
+    "query_probes": 4,
+    "maximum_candidate_donors": 5000,
+    "identity_crosswalk_required": true,
+    "normal_only": true,
+    "primary_data_only": true,
+    "no_tissue_fallback": true
+  }
+}

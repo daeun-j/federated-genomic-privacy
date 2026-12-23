@@ -138,3 +138,4 @@ def partition_gefm_clients(
         encoding="utf-8",
     )
     return summary
+

@@ -1,0 +1,105 @@
+[
+  {
+    "backbone": "hyenadna-small",
+    "checkpoint_id": "LongSafari/hyenadna-small-32k-seqlen-hf",
+    "reference_genome_pretraining": true,
+    "known_pretraining_dataset_ids": [
+      "HG38"
+    ],
+    "corpus": "HG38 human reference genome",
+    "overlap_status": "reference_locus_exposure; current1000G_donor_use_not_documented; exact_candidate_exclusion_not_certified",
+    "source": "https://huggingface.co/LongSafari/hyenadna-small-32k-seqlen-hf",
+    "verified_excluded_candidate_ids": [],
+    "exclusion_evidence": ""
+  },
+  {
+    "backbone": "hyenadna-medium",
+    "checkpoint_id": "LongSafari/hyenadna-medium-450k-seqlen-hf",
+    "reference_genome_pretraining": true,
+    "known_pretraining_dataset_ids": [
+      "HG38"
+    ],
+    "corpus": "HG38 human reference genome",
+    "overlap_status": "reference_locus_exposure; current1000G_donor_use_not_documented; exact_candidate_exclusion_not_certified",
+    "source": "https://huggingface.co/LongSafari/hyenadna-medium-450k-seqlen-hf",
+    "verified_excluded_candidate_ids": [],
+    "exclusion_evidence": ""
+  },
+  {
+    "backbone": "hyenadna-large",
+    "checkpoint_id": "LongSafari/hyenadna-large-1m-seqlen-hf",
+    "reference_genome_pretraining": true,
+    "known_pretraining_dataset_ids": [
+      "HG38"
+    ],
+    "corpus": "HG38 human reference genome",
+    "overlap_status": "reference_locus_exposure; current1000G_donor_use_not_documented; exact_candidate_exclusion_not_certified",
+    "source": "https://huggingface.co/LongSafari/hyenadna-large-1m-seqlen-hf",
+    "verified_excluded_candidate_ids": [],
+    "exclusion_evidence": ""
+  },
+  {
+    "backbone": "dnabert2",
+    "checkpoint_id": "quietflamingo/dnabert2-no-flashattention",
+    "reference_genome_pretraining": true,
+    "known_pretraining_dataset_ids": [],
+    "corpus": "DNABERT-2 multi-species genomes; no-flash fork claims original-weight copy",
+    "overlap_status": "current1000G_donor_inclusion_or_exclusion_unresolved; reference_homology_possible",
+    "source": "https://huggingface.co/quietflamingo/dnabert2-no-flashattention",
+    "original_source": "https://huggingface.co/zhihan1996/DNABERT-2-117M",
+    "verified_excluded_candidate_ids": [],
+    "exclusion_evidence": ""
+  },
+  {
+    "backbone": "generator-v2-1.2b",
+    "checkpoint_id": "GenerTeam/GENERator-v2-eukaryote-1.2b-base",
+    "reference_genome_pretraining": true,
+    "known_pretraining_dataset_ids": [],
+    "corpus": "Eukaryotic gene-centric genomic pretraining",
+    "overlap_status": "current1000G_donor_inclusion_or_exclusion_unresolved; exact_sequence_exclusion_not_certified",
+    "source": "https://huggingface.co/GenerTeam/GENERator-v2-eukaryote-1.2b-base",
+    "corpus_source": "https://huggingface.co/datasets/GenerTeam/pretrain_data_eukaryote",
+    "verified_excluded_candidate_ids": [],
+    "exclusion_evidence": ""
+  },
+  {
+    "backbone": "geneformer-v1-10m",
+    "checkpoint_id": "ctheodoris/Geneformer/Geneformer-V1-10M",
+    "revision": "1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5",
+    "reference_genome_pretraining": false,
+    "known_pretraining_dataset_ids": [
+      "Genecorpus-30M"
+    ],
+    "corpus": "Original June2021 Genecorpus-30M,6-layer V1",
+    "overlap_status": "temporal_evidence_against_public_2022_OneK1K_release; same_person_in_other_earlier_studies_not_excluded",
+    "source": "https://huggingface.co/ctheodoris/Geneformer/blob/a794aecbbabbfe7e810f041c0b0a3b05e611a2fb/README.md",
+    "evaluation_dataset_source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE196830",
+    "verified_excluded_candidate_ids": [],
+    "exclusion_evidence": ""
+  },
+  {
+    "backbone": "geneformer-v1-12l",
+    "checkpoint_id": "ctheodoris/Geneformer/gf-12L-30M-i2048",
+    "revision": "31bf641d0f173a18a5e06d9a6574bb0d3fe5edc1",
+    "reference_genome_pretraining": false,
+    "known_pretraining_dataset_ids": [
+      "Genecorpus-30M"
+    ],
+    "corpus": "Original Genecorpus-30M,12-layer V1; not V2",
+    "overlap_status": "V1_corpus_temporal_evidence_against_public_2022_OneK1K_release; same_person_in_other_earlier_studies_not_excluded",
+    "source": "https://huggingface.co/ctheodoris/Geneformer/tree/31bf641d0f173a18a5e06d9a6574bb0d3fe5edc1/gf-12L-30M-i2048",
+    "verified_excluded_candidate_ids": [],
+    "exclusion_evidence": ""
+  },
+  {
+    "backbone": "scbert",
+    "checkpoint_id": "TencentAILabHealthcare/scBERT/panglao_pretrain.pth",
+    "reference_genome_pretraining": false,
+    "known_pretraining_dataset_ids": [],
+    "corpus": "Original scBERT author-distributed pretraining checkpoint; corpus accessions require audit",
+    "overlap_status": "OneK1K_pretraining_overlap_unresolved; not_certified_unexposed",
+    "source": "https://github.com/TencentAILabHealthcare/scBERT",
+    "verified_excluded_candidate_ids": [],
+    "exclusion_evidence": ""
+  }
+]

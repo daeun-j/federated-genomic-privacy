@@ -1,0 +1,76 @@
+{
+  "data_root": "workspace/data",
+  "work_root": "workspace/study",
+  "protocol_version": "2026-12-public-full-finetune-v1",
+  "model_search_required": true,
+  "model_search_policy": "configs/learning_rate_search.json",
+  "defense_search_required": true,
+  "defense_search_policy": "configs/defense_search.json",
+  "dp_search_required": true,
+  "dp_search_policy": "configs/dp_search.json",
+  "utility_all_checkpoints": true,
+  "round_adaptive_curves": true,
+  "ordered_stages_required": true,
+  "per_model_native_inputs": true,
+  "utility_manifests": {
+    "GSFM": "workspace/utility.jsonl.gz",
+    "GEFM": "workspace/utility.jsonl.gz"
+  },
+  "source_path_prefix": "workspace/data",
+  "native_assets_root": "workspace/assets",
+  "device": "cuda:0",
+  "arms": {
+    "GSFM": "revised_5pct_primary/gsfm",
+    "GEFM": "revised_5pct_primary/gefm_onek1k/frozen"
+  },
+  "rounds": 50,
+  "checkpoints": [
+    50
+  ],
+  "seeds": [
+    42
+  ],
+  "review_models": [
+    "hyenadna-small",
+    "geneformer-v1-10m"
+  ],
+  "main_defenses": [
+    "none",
+    "leakage_filter",
+    "advsmooth"
+  ],
+  "accounted_dp_defenses": [
+    "donor_cdp",
+    "donor_ldp"
+  ],
+  "epsilons": [
+    1,
+    4,
+    16
+  ],
+  "size_fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "bootstrap_repeats": 2000,
+  "exposure_control": {
+    "rounds": 50,
+    "local_epochs": 4,
+    "reference_rounds": [
+      50,
+      200
+    ],
+    "reference_local_epochs": 1,
+    "defense": "none"
+  },
+  "public_normalizer": {
+    "GSFM": 512,
+    "GEFM": 1024
+  },
+  "utility_tolerance": {
+    "GSFM": 0.01,
+    "GEFM": 0.02
+  },
+  "models": {}
+}

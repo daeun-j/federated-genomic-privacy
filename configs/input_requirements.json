@@ -1,0 +1,40 @@
+{
+  "paths": "configs/paths_template.json",
+  "representatives": [
+    "hyenadna-small",
+    "geneformer-v1-10m"
+  ],
+  "extensions": [
+    "hyenadna-medium",
+    "hyenadna-large",
+    "dnabert2",
+    "generator-v2-1.2b",
+    "geneformer-v1-12l",
+    "scbert"
+  ],
+  "sequence": [
+    "prepare",
+    "pretrained",
+    "model-tune",
+    "tune",
+    "dp-tune",
+    "main",
+    "analysis",
+    "exposure",
+    "size",
+    "dp",
+    "expand",
+    "finalize"
+  ],
+  "conditional_sequence": [
+    "allele-pretrained",
+    "allele-finetuned",
+    "conditional-size",
+    "conditional-exposure",
+    "expand"
+  ],
+  "utility_preparation_required_before_FL": true,
+  "negative_control_must_be_chance_to_proceed": false,
+  "component_ablation_required": false,
+  "site_attribution_claim": "hypothesis_only_unless_separately_evaluated"
+}

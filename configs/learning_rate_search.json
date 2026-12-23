@@ -1,0 +1,27 @@
+{
+  "schema": "auxiliary-model-lr-search-v1",
+  "learning_rate_multipliers": [
+    0.3,
+    1.0,
+    3.0
+  ],
+  "screen_rounds": 50,
+  "screen_seeds": [
+    4101
+  ],
+  "screen_bootstrap_repeats": 500,
+  "finalist_count": 1,
+  "refit_rounds": 50,
+  "refit_seeds": [
+    5101
+  ],
+  "refit_bootstrap_repeats": 2000,
+  "bootstrap_seed": 1729,
+  "training_data": "shadow_train_only",
+  "utility_data": "independent_utility_fit_and_validation_only",
+  "target_results_used": false,
+  "test_utility_used": false,
+  "attack_metrics_used_for_selection": false,
+  "selection": "maximum_mean_validation_utility_then_arm_id",
+  "numerical_failure": "exclude_arm_if_any_seed_has_explicit_training_FloatingPointError"
+}

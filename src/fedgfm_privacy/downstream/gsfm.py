@@ -12,8 +12,13 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 NT_DATASET = "InstaDeepAI/nucleotide_transformer_downstream_tasks_revised"
+NT_REVISION = "851f9946252e90c665cdb3cc3eedb78f1f26197c"
 CLINVAR_DATASET = "InstaDeepAI/genomics-long-range-benchmark"
+CLINVAR_REVISION = "b56f68ee30c01daf8f80a8d0b8a47f84199de08e"
+CLINVAR_FILE = "variant_effect_pathogenic/vep_pathogenic_coding.csv"
 CLINVAR_TASK = "variant_effect_pathogenic_clinvar"
+CLINVAR_WINDOW = 1024
+HG38_URL = "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz"
 NT_TASKS = (
     "H2AFZ", "H3K27ac", "H3K27me3", "H3K36me3", "H3K4me1", "H3K4me2",
     "H3K4me3", "H3K9ac", "H3K9me3", "H4K20me1", "promoter_all",
@@ -22,55 +27,23 @@ NT_TASKS = (
 )
 GENOMIC_BENCHMARK_TASKS = (
     "human_enhancers_cohn",
-    "human_enhancers_ensembl",
     "human_nontata_promoters",
-    "human_ocr_ensembl",
 )
+SUITES = ("genomic_benchmarks", "nucleotide_transformer", "clinvar")
 
 
 def manuscript_gsfm_tasks() -> dict[str, Any]:
-    """Return the exact public benchmark registry used for GSFM utility."""
+    """Return the public benchmark registry that the utility stage can build.
+
+    Suites are selected with ``utility_suites`` in the protocol file; each task is
+    scored with a frozen-embedding linear probe and the utility is their mean accuracy.
+    """
     return {
-        "clinvar": {"dataset": CLINVAR_DATASET, "task": CLINVAR_TASK},
-        "nucleotide_transformer": {"dataset": NT_DATASET, "tasks": list(NT_TASKS)},
         "genomic_benchmarks": {"tasks": list(GENOMIC_BENCHMARK_TASKS)},
+        "nucleotide_transformer": {"dataset": NT_DATASET, "revision": NT_REVISION, "tasks": list(NT_TASKS)},
+        "clinvar": {"dataset": CLINVAR_DATASET, "revision": CLINVAR_REVISION, "task": CLINVAR_TASK,
+                    "window": CLINVAR_WINDOW},
     }
-
-
-def download_manuscript_benchmarks(output_dir: str | Path) -> dict[str, str]:
-    """Materialize the public GSFM downstream datasets used by the study."""
-    try:
-        from datasets import load_dataset
-    except ImportError as exc:  # pragma: no cover
-        raise ImportError('Install the downstream extras: pip install -e ".[downstream-data]"') from exc
-
-    out = Path(output_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    locations: dict[str, str] = {}
-    nt = load_dataset(NT_DATASET)
-    nt_path = out / "nucleotide_transformer"
-    nt.save_to_disk(str(nt_path))
-    locations["nucleotide_transformer"] = str(nt_path)
-
-    clinvar = load_dataset(
-        CLINVAR_DATASET,
-        task_name=CLINVAR_TASK,
-        sequence_length=1024,
-        trust_remote_code=True,
-    )
-    clinvar_path = out / "clinvar"
-    clinvar.save_to_disk(str(clinvar_path))
-    locations["clinvar"] = str(clinvar_path)
-
-    try:
-        from genomic_benchmarks.dataset_getters.pytorch_datasets import get_dataset
-    except ImportError as exc:  # pragma: no cover
-        raise ImportError('Install the downstream extras: pip install -e ".[downstream-data]"') from exc
-    for task in GENOMIC_BENCHMARK_TASKS:
-        get_dataset(task, split="train", version=0)
-        get_dataset(task, split="test", version=0)
-    locations["genomic_benchmarks"] = "package cache"
-    return locations
 
 
 def evaluate_linear_probe(
@@ -107,3 +80,4 @@ def composite_utility(task_scores: dict[str, float]) -> float:
     if not task_scores:
         raise ValueError("At least one task score is required.")
     return float(np.mean(list(task_scores.values())))
+
